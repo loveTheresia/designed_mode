@@ -4,23 +4,19 @@
 #include<queue>
 #include<thread>
 using namespace std;
+//单例模式
 
-class singleton_pattern_0
-{
-public:
-    singleton_pattern_0() = delete;
-    singleton_pattern_0(const singleton_pattern_0 &s) = delete;
-    singleton_pattern_0 & operator = (const singleton_pattern_0 &s) = delete;
-
-    //总结就是将默认构造函数，复制构造函数和赋值全部封掉
-    //让这个变量只能用类名调用静态方法或属性
-    static singleton_pattern_0* getinstance(){return instance;}
-private:
-    static singleton_pattern_0* instance;
-
-};
 
 //饿汉模式:何时使用单例对象，何时再去创建实例
+/*
+优点：
+	线程安全：C++静态初始化机制，天然线程安全
+	实现简单：无需处理多线程同步问题
+	性能高：  无锁开销，访问速度快
+缺点：
+	资源浪费：即使不使用也会产生实例
+	初始化顺序问题：依赖其他静态资源时可能引发未定义行为
+*/
 class singleton_pattern_1
 {
 public:
@@ -34,18 +30,59 @@ public:
         if(instance == nullptr)
         instance = new singleton_pattern_1;
         // C++11 后线程安全的局部静态变量
+		// 实例在类加载时立即创建
         return instance;
     }
 private:
     static singleton_pattern_1* instance;
 };
+//在程序启动时完成初始化，生命周期与程序一致
+singleton_pattern_1* singleton_pattern_1::instance = new singleton_pattern_1();
+
+
+//懒汉模式
+/*
+	实例在首次调用getInstance()时创建
+	使用双重检查锁保证线程安全
+优点：
+	延迟加载：按需创建，节省资源
+缺点：
+	实现复杂：需处理多线程同步和双重检查
+	潜在性能损耗：加锁操作引入额外开销
+	内存管理风险：需手动释放资源
+*/
+class singleton_pattern_2
+{
+	singleton_pattern_2(){}
+
+	singleton_pattern_2(const singleton_pattern_2&) = delete;
+	singleton_pattern_2& operator=(const singleton_pattern_2&) = delete;
+
+	static singleton_pattern_2* instance;
+	static std::mutex mtx;
+
+public:
+	static singleton_pattern_2* getIntance()
+	{
+		if(instance == nullptr)
+		{
+			std::lock_guard<std::mutex> lock(mtx);
+			if(instance == nullptr)
+				instance = new singleton_pattern_2();
+		}
+		return instance;
+	}
+
+	~singleton_pattern_2(){}
+};
+//类外声明（未初始化），需手动管理内存
+//C++静态成员必须类外定义
+singleton_pattern_2* singleton_pattern_2::instance = nullptr;
+std::mutex singleton_pattern_2::mtx;
 
 //只是一个任务队列
 class TaskQueue {
 public:
-	// TaskQueue() = delete;
-	// TaskQueue(const TaskQueue &t) = delete;
-	// TaskQueue & operator = (const TaskQueue &t) = delete;
 
 	static TaskQueue* getinstance() {
 		return m_taskQ;
@@ -92,9 +129,10 @@ private:
 
 	// 静态成员变量，存储TaskQueue的唯一实例
 	static TaskQueue* m_taskQ;
-	static mutex m_mutex;// 用于保护共享资源的互斥锁
-	queue<int> m_data; // 定义一个任务队列
+	static mutex m_mutex;
+	queue<int> m_data; 
 };
+
 // 创建一个任务队列实例(初始化，静态成员初始化必须在类的外部)
 TaskQueue* TaskQueue::m_taskQ = new TaskQueue;
 mutex TaskQueue::m_mutex;
@@ -107,7 +145,7 @@ int main() {
 		for (int i = 0; i < 10; i++) {
 			taskQ->insertTask(i + 100);
 			// this_thread::get_id() 获取线程id
-			cout << "+++ insert data:" << i + 100 << "，thread ID；"
+			cout << "+++ insert data:" << i + 100 << ", thread ID: "
 				<< this_thread::get_id() << endl;
 			this_thread::sleep_for(chrono::milliseconds(500)); // 休眠500毫秒
 		}
@@ -125,8 +163,8 @@ int main() {
 		}
 	});
 	
-	t1.join(); // t1阻塞主进程
-	t2.join(); // t2阻塞主进程
+	t1.join(); 
+	t2.join(); 
 	return 0;
 }
 

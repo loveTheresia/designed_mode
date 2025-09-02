@@ -1,6 +1,7 @@
 #include<iostream>
 #include<string>
 using namespace std;
+//适配器模式
 
 // 定义外国人基类
 class Foreigner {

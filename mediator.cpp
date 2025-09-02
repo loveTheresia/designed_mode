@@ -3,6 +3,8 @@
 #include <vector>
 #include <memory>
 using namespace std;
+//中介者模式
+
 // 抽象中介者
 class Mediator {
 public:

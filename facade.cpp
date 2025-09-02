@@ -1,6 +1,7 @@
 #include<iostream>
 #include<string>
 using namespace std;
+//外观模式
 
 /*
 可乐注入系统

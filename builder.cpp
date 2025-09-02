@@ -3,6 +3,7 @@
 #include<map>
 #include<string>
 using namespace std;
+//生成器模式
 
 /*
 1. 定义船相关类

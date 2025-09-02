@@ -1,6 +1,7 @@
 #include<iostream>
 #include<string>
 using namespace std;
+//责任链模式
 
 // 定义请求的枚举类型
 enum class RequestType:char{QingJia, ZhangXin, Cizhi};

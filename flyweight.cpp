@@ -3,6 +3,7 @@
 #include<map>
 #include<vector>
 using namespace std;
+//享元模式
 
 // 创建享元对象基类
 class FlyWeightBody {

@@ -1,6 +1,7 @@
-#include <iostream>  // 包含输入输出流库
-#include <memory>    // 包含智能指针库
-#include <string>    // 包含字符串处理库
+#include <iostream> 
+#include <memory>    
+#include <string>    
+//装饰模式
 
 // ===== 抽象组件 =====
 // 定义所有饮料的公共接口

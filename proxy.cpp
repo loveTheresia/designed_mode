@@ -1,6 +1,7 @@
 #include<iostream>
 #include<string>
 using namespace std;
+//代理模式
 
 // 创建服务接口的类（代理必须遵循该接口才能伪装服务对象）
 class Communication {

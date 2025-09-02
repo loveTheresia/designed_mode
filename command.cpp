@@ -3,6 +3,7 @@
 #include<map>
 #include<list>
 using namespace std;
+//命令模式
 
 // 厨师 -- 命令的执行者
 class CookerZeff {

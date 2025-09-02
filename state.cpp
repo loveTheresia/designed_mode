@@ -1,6 +1,7 @@
 #include"state.h"
 #include"Sanji.h"
 #include<vector>
+//状态模式
 
 void ForenoonState::working(Sanji* sanji){
 	int time = sanji->getClock();

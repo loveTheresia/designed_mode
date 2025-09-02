@@ -2,6 +2,7 @@
 #include<vector>
 #include<list>
 #include<algorithm>
+//观察者模式
 
 class Observer;
 

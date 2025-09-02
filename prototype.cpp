@@ -1,6 +1,7 @@
 #include<iostream>
 #include<string>
 using namespace std;
+//原型模式
 
 // 定义父类
 class GermaSoldier {

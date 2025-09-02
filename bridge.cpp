@@ -2,6 +2,7 @@
 #include<string>
 #include<map>
 using namespace std;
+//桥接模式
 
 // 定义实现部分---人
 struct Person{

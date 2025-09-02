@@ -1,5 +1,6 @@
 #include<iostream>
 using namespace std;
+//工厂模式
 
 // 定义一个父类--抽象恶魔果实
 class AbstractSmile {

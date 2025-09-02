@@ -3,6 +3,7 @@
 #include<string>
 #include<vector>
 using namespace std;
+//组合模式
 
 // 定义根节点
 class AbstractTeam {
