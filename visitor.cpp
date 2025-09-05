@@ -3,6 +3,7 @@
 #include <memory>
 //访问者模式
 
+
 // 前向声明具体元素类
 class Circle;
 class Rectangle;

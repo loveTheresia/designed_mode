@@ -3,6 +3,7 @@
 using namespace std;
 //抽象工厂模式
 
+
 // 定义船体基类
 class ShipBody {
 public:

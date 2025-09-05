@@ -4,6 +4,7 @@
 #include<algorithm>
 //观察者模式
 
+
 class Observer;
 
 //抽象被观察者类

@@ -54,6 +54,7 @@ protected:
 	Foreigner* m_foreigner;
 };
 
+
 // 定义适配器派生类，法国人乔巴和美国人乔巴（由适配器类派生出的指向特定对象的专属适配器）
 class AmericanChopper : public AbstractChopper {
 public:

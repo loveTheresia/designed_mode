@@ -4,6 +4,7 @@
 using namespace std;
 //迭代器模式
 
+
 // 定义节点
 struct Node {
 	string name = string();

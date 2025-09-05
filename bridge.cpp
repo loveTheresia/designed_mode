@@ -41,7 +41,7 @@ public:
 				<< ", job:" << item.second->job
 				<< ", ability:" << item.second->ability
 				<< ", reward:" << item.second->reward
-				<< ", beizhu：" << item.second->beizhu
+				<< ", beizhu:" << item.second->beizhu
 				<< "】" << endl;
 		}
 	}
@@ -65,9 +65,10 @@ public:
 	using AbstractTeam::AbstractTeam;
 
 	void excuteTask() override {
-		cout << "在海上冒险，找到ONE PIECE, 成为海贼王" << endl;
+		cout << "在海上冒险,找到ONE PIECE, 成为海贼王" << endl;
 	}
 };
+
 
 // 海军
 class SmokerTeam :public AbstractTeam {

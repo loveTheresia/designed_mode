@@ -5,6 +5,7 @@
 using namespace std;
 //备忘录模式
 
+
 // 数据类
 //创建备忘录--原发器状态快照的值对象
 class History {

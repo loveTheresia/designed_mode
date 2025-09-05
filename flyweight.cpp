@@ -115,6 +115,7 @@ private:
 	map<string, FlyWeightBody*> m_sharedMap;
 };
 
+
 int main() {
 	// 炮弹实例
 	BombBodyFactory* factory = new BombBodyFactory;

@@ -21,6 +21,7 @@ protected:
 	AbstractManager* m_next = nullptr;
 };
 
+
 // 定义具体处理者--派生类
 class Manager :public AbstractManager {
 public:

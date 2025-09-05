@@ -2,6 +2,7 @@
 using namespace std;
 //简单工厂模式
 
+
 // 定义一个父类--抽象恶魔果实
 class AbstractSmile {
 public:

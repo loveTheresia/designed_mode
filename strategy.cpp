@@ -3,6 +3,7 @@
 using namespace std;
 //策略模式
 
+
 // 创建策略基类
 class AbstractStrategy {
 public:

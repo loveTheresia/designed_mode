@@ -10,6 +10,7 @@ public:
 	virtual ~Communication() {}
 };
 
+
 // 创建服务类(具体实现接口的方法)
 class Speaker :public Communication {
 public:

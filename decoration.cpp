@@ -3,6 +3,7 @@
 #include <string>    
 //装饰模式
 
+
 // ===== 抽象组件 =====
 // 定义所有饮料的公共接口
 class Beverage {

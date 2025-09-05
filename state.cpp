@@ -3,6 +3,7 @@
 #include<vector>
 //状态模式
 
+
 void ForenoonState::working(Sanji* sanji){
 	int time = sanji->getClock();
 	if (time < 8) {

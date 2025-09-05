@@ -5,6 +5,7 @@
 using namespace std;
 //生成器模式
 
+
 /*
 1. 定义船相关类
 2. 定义生成器类--用于创造相关零件
@@ -165,7 +166,7 @@ public:
 
 	// 豪华型（船体+ 引擎+武器+内饰）
 	void buildRegalShip() {
-		buildSimpleShip();
+		buildStandardShip();
 		m_builder->buildInterior();
 	}
 
